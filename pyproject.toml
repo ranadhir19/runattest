@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runattest"
+version = "0.1.0"
+description = "Reference implementation of the RunAttest Protocol (draft v0.1): portable, verifiable records of governed agent work."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+authors = [{ name = "Ranadhir Ghosh" }]
+keywords = ["agents", "attestation", "governance", "verification", "in-toto", "dsse"]
+
+[project.urls]
+Specification = "https://github.com/ranadhir19/runattest/blob/main/SPEC.md"
+
+[tool.setuptools]
+packages = ["runattest"]
