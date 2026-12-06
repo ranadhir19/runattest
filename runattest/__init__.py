@@ -1,10 +1,12 @@
-"""RunAttest — portable, verifiable records of governed agent work.
+"""RAP (Run Attest Protocol) — portable, verifiable records of
+governed agent work.
 
-Reference implementation of the RunAttest Protocol draft v0.1
+Reference implementation of RAP, the Run Attest Protocol, draft v0.1
 (see SPEC.md): declarations, sessions, capability grants with
 reserve-before-execute budgets, hash-chained traces with cost, and
 signed verification attestations in which *completed* and *verified*
-are separate, first-class facts.
+are separate, first-class facts. (The package and project name remain
+``runattest``; RAP is the protocol's introduction form.)
 """
 
 from .attestation import (PREDICATE_TYPE, build_statement,

@@ -16,7 +16,11 @@ Stages (each reported PASS/FAIL; the run fails if any stage fails):
   8. banned-name check: a forbidden portfolio name appears nowhere;
   9. docs check: README covers what/why, install, usage and the
      licence, and the spec, compliance, name-check and third-party
-     records are present.
+     records are present;
+ 10. sample applications: the three standalone samples in examples/
+     run end to end and print their documented attestation outcomes
+     (verified 3/3; partially_verified 2/3 with a failed criterion;
+     completed_with_denials 2/3).
 
 Coverage honesty: stages 1-9 validate this tree as shipped. The
 unit tests and the conformance battery exercise the reference
@@ -189,12 +193,35 @@ def stage_docs() -> bool:
         "demo + conformance": "demo_run.py" in readme
                               and "run_conformance.py" in readme,
     }
-    records = ["SPEC.md", "COMPLIANCE.md", "NAME_CHECK.md",
+    records = ["SPEC.md", "DESIGN.md", "COMPLIANCE.md", "NAME_CHECK.md",
                "THIRD_PARTY_NOTICES.md", "LICENSE"]
     missing = [r for r in records if not (ROOT / r).exists()]
     ok = all(probes.values()) and not missing
     detail = f"probes={probes}" + (f"; missing={missing}" if missing else "")
     return stage("docs + records", ok, detail)
+
+
+def stage_samples() -> bool:
+    expected = {
+        "support_triage.py": (
+            "completion=completed verification=verified",
+            "criteria_passed=3/3"),
+        "invoice_processing.py": (
+            "completion=completed verification=partially_verified",
+            "criteria_passed=2/3"),
+        "code_review.py": (
+            "completion=completed_with_denials "
+            "verification=partially_verified",
+            "criteria_passed=2/3"),
+    }
+    bad = []
+    for name, needles in expected.items():
+        proc = _run([sys.executable, str(ROOT / "examples" / name)])
+        ok = proc.returncode == 0 and "valid=True" in proc.stdout \
+            and all(n in proc.stdout for n in needles)
+        if not ok:
+            bad.append(f"{name}: exit={proc.returncode}")
+    return stage("sample applications", not bad, "; ".join(bad))
 
 
 def main() -> int:
@@ -208,6 +235,7 @@ def main() -> int:
         stage_reference_integrity(),
         stage_banned_name(),
         stage_docs(),
+        stage_samples(),
     ]
     ok = all(results)
     print(f"VALIDATE: {'PASS' if ok else 'FAIL'} "

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RunAttest demo — the spec's worked example, executed end to end.
+"""RAP demo — the spec's worked example, executed end to end.
 
 A four-step research-brief run on the reference harness: three
 research steps and a write step. One research step fails once and is
@@ -127,7 +127,7 @@ def _cost(amount, tin, tout):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="RunAttest demo run")
+    parser = argparse.ArgumentParser(description="RAP demo run")
     parser.add_argument("--out", help="write the attestation envelope "
                                       "JSON to this path")
     args = parser.parse_args()

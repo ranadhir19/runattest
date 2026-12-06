@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""RunAttest conformance suite — draft v0.1 battery.
+"""RAP conformance suite — draft v0.1 battery.
 
 This is the executable test battery an *independent* implementation
-runs to claim RunAttest conformance. Passing it — not
-self-declaration — is what "RunAttest-conformant" means (SPEC §11).
+runs to claim RAP conformance. Passing it — not
+self-declaration — is what "RAP-conformant" means (SPEC §11).
 
 Cases are organised by spec part and labelled with the requirement
 they test. MUST cases gate the exit code; SHOULD cases are reported

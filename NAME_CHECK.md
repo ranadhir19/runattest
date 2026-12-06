@@ -19,6 +19,15 @@ project/package with that name.
 The name leads with the protocol's centre of gravity: an
 *attestation about a run*. It is unique to this portfolio.
 
+## Nickname — RAP (2026-12-06)
+
+By the owner's ruling of 2026-12-06, the protocol is introduced
+everywhere, in every document type, by its nickname **RAP (Run
+Attest Protocol)**: first mention in full, RAP thereafter. The
+project name, package name, and repository name remain RunAttest /
+`runattest`; RAP is the introduction form, not a rename, and this
+record's collision checks stand as run against the RunAttest name.
+
 Still owed before any wider public claim (recorded in the study,
 Section 9): register the `runattest.dev` domain (the attestation
 predicate URI uses it as an identifier), re-run these checks at

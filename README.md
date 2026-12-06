@@ -1,18 +1,23 @@
-# RunAttest
+# RAP — the Run Attest Protocol
 
 **Portable, verifiable records of governed agent work.**
 
-RunAttest is a small set of JSON document formats and message flows —
-plus this reference implementation — that let any agent harness (the
-platform layer that runs autonomous agents) produce records a third
-party can actually check: what the agent was declared to be, what it
-was allowed to do, what it did and spent, and what was *verified*
-about the result.
+RAP (the Run Attest Protocol) is a small set of JSON document formats
+and message flows — plus this reference implementation — that let any
+agent harness (the platform layer that runs autonomous agents)
+produce records a third party can actually check: what the agent was
+declared to be, what it was allowed to do, what it did and spent, and
+what was *verified* about the result.
 
 This repository contains the draft specification
-(**RunAttest Protocol v0.1**, [SPEC.md](SPEC.md)), a Python reference
-implementation of all five parts, a runnable demo, and the conformance
-suite that defines what "RunAttest-conformant" means.
+(**RAP (Run Attest Protocol) — Draft Specification v0.1**,
+[SPEC.md](SPEC.md)), a design and architecture document
+([DESIGN.md](DESIGN.md)), a Python reference implementation of all
+five parts, a runnable demo, three standalone sample applications
+([examples/](examples/)), and the conformance suite that defines what
+"RAP-conformant" means. (The project, package, and repository name
+remain RunAttest / `runattest`; RAP is how the protocol is
+introduced.)
 
 > Status: **draft v0.1**. This is a proposal under active development,
 > not an adopted standard. Nothing here is final.
@@ -24,15 +29,15 @@ any portable form, what was *checked* about the result. In the seed
 project behind this protocol, a published recovery experiment
 completed 4 of 4 tasks but verified only 2 of 4 — and there was no
 standard way to even say that across systems. "Completed 4/4,
-verified 2/4" is the sentence RunAttest exists to make exchangeable:
+verified 2/4" is the sentence RAP exists to make exchangeable:
 a signed attestation binds the run's declaration, its pre-declared
 success criteria, and its trace, and states per criterion what was
 checked, by what method, citing what evidence, and what passed —
 with the verdict *derived* from the checks, never asserted.
 
-RunAttest does not standardise how agents reason, plan, or talk to
+RAP does not standardise how agents reason, plan, or talk to
 tools (that is MCP's and A2A's layer). Behaviour is non-deterministic;
-records can be exact. RunAttest standardises the records.
+records can be exact. RAP standardises the records.
 
 ## The five parts
 
@@ -68,6 +73,18 @@ signed attestation):
 ```bash
 python3 demo/demo_run.py                 # prints the run + envelope
 python3 demo/demo_run.py --out att.json  # also writes the envelope
+```
+
+Run the sample applications — three standalone host applications
+with generic use cases, each integrating RAP end to end
+(declaration → session → grant/approvals → hash-chained trace →
+signed attestation → independent consumer verification), as
+described in [DESIGN.md](DESIGN.md) §11.2:
+
+```bash
+python3 examples/support_triage.py       # completes, verified 3/3
+python3 examples/invoice_processing.py   # completes, verified 2/3 (one criterion fails its check)
+python3 examples/code_review.py          # filing denied, completed_with_denials, verified 2/3
 ```
 
 Run the conformance suite — the battery an independent implementation
@@ -117,7 +134,7 @@ assert result["valid"]
   the demo key.
 - **Canonicalisation is a JCS-aligned subset.** Digests use a
   deterministic canonical JSON form aligned with RFC 8785 for the
-  value shapes RunAttest documents use; the full JCS number
+  value shapes RAP documents use; the full JCS number
   serialisation algorithm for exotic floats is not implemented.
 - **No transport bindings.** Per the spec, v0.1 defines documents and
   message semantics, not a wire protocol.
@@ -133,8 +150,11 @@ assert result["valid"]
 
 ```
 SPEC.md            the draft specification (v0.1)
+DESIGN.md          the design & architecture document (companion to SPEC.md)
 runattest/         the reference implementation (Parts 1-5 + harness)
 demo/              the worked example, runnable
+examples/          three standalone sample applications (support
+                   triage, invoice processing, code review)
 conformance/       the conformance battery (the standard's teeth)
 tests/             unit tests
 validate.py        the repo validation harness (tests + conformance

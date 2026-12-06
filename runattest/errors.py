@@ -1,4 +1,4 @@
-"""RunAttest error types.
+"""RAP error types.
 
 Refusals are facts, not surprises: every refusal raised by the harness
 is also recorded in the session trace before the exception propagates.
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 
 class RunAttestError(Exception):
-    """Base class for all RunAttest errors."""
+    """Base class for all RAP errors."""
 
 
 class ValidationError(RunAttestError):

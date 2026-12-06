@@ -1,4 +1,4 @@
-# RunAttest Protocol — Draft Specification v0.1
+# RAP (Run Attest Protocol) — Draft Specification v0.1
 
 | | |
 |---|---|
@@ -10,15 +10,14 @@
 
 ## Abstract
 
-RunAttest is a small set of JSON document formats and message flows that let any
+RAP is a small set of JSON document formats and message flows that let any
 agent harness (the platform layer that runs autonomous agents) produce
 **portable, verifiable records of governed agent work**: what the agent was
 declared to be, what it was allowed to do, what it actually did and spent, and —
 the piece no current standard provides — **a signed attestation of what was
 checked about the result, by what method, with what evidence, and what passed**.
 
-RunAttest does not standardise how agents reason, plan, or talk to tools or to
-each other. It standardises the *records* around a run, because agent behaviour
+RAP does not standardise how agents reason, plan, or talk to tools or to each other. It standardises the *records* around a run, because agent behaviour
 is non-deterministic but records can be exact.
 
 ## 1. Introduction
@@ -29,13 +28,11 @@ Four structural difficulties govern the design (see the companion study for the
 full analysis):
 
 1. **Non-determinism.** The same task run twice can take different paths.
-   Behaviour cannot be specified; records can. → RunAttest standardises
-   **traces**, not behaviour (Part 4).
+   Behaviour cannot be specified; records can. → RAP standardises **traces**, not behaviour (Part 4).
 2. **The verification gap.** Agents routinely *complete* work that was never
    *verified*. In the seed implementation's published recovery experiment, the
    system completed 4 of 4 tasks but verified only 2 of 4 — and today there is
-   no standard way to even state that result across systems. → RunAttest's core
-   is a **verification attestation** (Part 5).
+   no standard way to even state that result across systems. → RAP's core is a **verification attestation** (Part 5).
 3. **The autonomy–control tradeoff.** Control must be expressed per task, in
    machine-readable form, before the run starts. → **Declarations** (Part 1)
    and **capability grants with budgets and approvals** (Part 3).
@@ -45,15 +42,15 @@ full analysis):
 
 ### 1.2 Relationship to existing standards
 
-RunAttest **composes with** and does not replace:
+RAP **composes with** and does not replace:
 
 | Standard | Its layer | RunAttest's relationship |
 |---|---|---|
-| MCP (Model Context Protocol) | Agent ↔ tools/data | A RunAttest trace records MCP calls; it does not define them. |
-| A2A (Agent2Agent) | Agent ↔ agent | Delegation between agents is A2A's layer; a delegated run can still produce RunAttest records on each side. |
-| OpenTelemetry GenAI conventions | Telemetry vocabulary | Trace events (§7) are designed to export losslessly to `gen_ai.*` spans for the fields OTel defines; RunAttest adds the governance events OTel does not (grants, reservations, approvals, verdicts). |
-| in-toto / SLSA | Signed attestation formats for software artifacts | Part 5 is an in-toto *predicate*: RunAttest reuses the Statement + DSSE envelope unchanged and defines the predicate vocabulary for agent-run verification. |
-| A2A Signed Agent Cards | Agent identity | Complementary: a card says who an agent claims to be; a RunAttest attestation says what a specific run provably did and had checked. |
+| MCP (Model Context Protocol) | Agent ↔ tools/data | A RAP trace records MCP calls; it does not define them. |
+| A2A (Agent2Agent) | Agent ↔ agent | Delegation between agents is A2A's layer; a delegated run can still produce RAP records on each side. |
+| OpenTelemetry GenAI conventions | Telemetry vocabulary | Trace events (§7) are designed to export losslessly to `gen_ai.*` spans for the fields OTel defines; RAP adds the governance events OTel does not (grants, reservations, approvals, verdicts). |
+| in-toto / SLSA | Signed attestation formats for software artifacts | Part 5 is an in-toto *predicate*: RAP reuses the Statement + DSSE envelope unchanged and defines the predicate vocabulary for agent-run verification. |
+| A2A Signed Agent Cards | Agent identity | Complementary: a card says who an agent claims to be; a RAP attestation says what a specific run provably did and had checked. |
 
 ### 1.3 Scope
 
@@ -81,7 +78,7 @@ are to be interpreted as described in RFC 2119.
 
 ### 2.1 Common document rules
 
-- All RunAttest documents are JSON objects carrying `runattest_version`
+- All RAP documents are JSON objects carrying `runattest_version`
   (string, this version: `"0.1"`), `kind`, and `id`.
 - **Digests** are `sha256:<hex>` over the RFC 8785 (JCS) canonical form of the
   referenced document with its own digest field omitted.
@@ -405,7 +402,7 @@ evidence, and what passed** — so that "completed 4 of 4, verified 2 of 4"
 becomes a sentence any two systems can exchange and any relying party can
 audit.
 
-RunAttest defines that statement as an **in-toto predicate**, reusing the
+RAP defines that statement as an **in-toto predicate**, reusing the
 supply-chain world's proven envelope rather than inventing a new one:
 the attestation is an in-toto Statement (subject = the session and its output
 artefacts, by digest) carried in a DSSE envelope, with predicate type
@@ -569,8 +566,7 @@ existing format lets the seed platform say this to another system.
 ### 11.2 Conformance test suite (outline)
 
 The suite is a set of golden documents, scripted scenarios, and negative
-tests. Passing it — not self-declaration — is what "RunAttest-conformant"
-means.
+tests. Passing it — not self-declaration — is what "RAP-conformant" means.
 
 | Part | Test categories |
 |---|---|
@@ -583,7 +579,7 @@ means.
 
 ## 12. Out of scope for v0.1
 
-- **Transport bindings.** RunAttest defines documents and message semantics,
+- **Transport bindings.** RAP defines documents and message semantics,
   not a wire protocol; HTTP/gRPC/file bindings are future profiles.
 - **Tool connection** (MCP's layer) and **agent-to-agent negotiation** (A2A's
   layer).

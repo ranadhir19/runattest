@@ -9,6 +9,11 @@ until resolved.
 - The name **RunAttest** is original to this portfolio and was
   collision-checked on 2026-12-06 across PyPI, npm, GitHub, and web
   search before publication. Full record: NAME_CHECK.md.
+- Since 2026-12-06 the protocol is introduced everywhere by its
+  nickname **RAP (Run Attest Protocol)** — first mention in full, RAP
+  thereafter — per the owner's ruling of that date. The project,
+  package, and repository name remain RunAttest / `runattest`; RAP is
+  the introduction form, not a rename.
 - Rejected candidates and their collision evidence are recorded in
   NAME_CHECK.md, including the direct collision that eliminated the
   working title "Harness Protocol".
@@ -41,11 +46,12 @@ until resolved.
 ## Asset provenance
 
 - No images, fonts, data files, or other media assets are bundled.
-- The only documents are the author's own: SPEC.md, README.md,
-  NAME_CHECK.md, THIRD_PARTY_NOTICES.md, and this record.
-- The demonstration uses synthetic fixture data created for the demo;
-  the demonstration signing key is a labelled demo value
-  ("not-a-secret"), not a credential.
+- The only documents are the author's own: SPEC.md, DESIGN.md,
+  README.md, NAME_CHECK.md, THIRD_PARTY_NOTICES.md, and this record.
+- The demonstration and the sample applications under `examples/`
+  use synthetic fixture data created for them; the demonstration
+  signing keys are labelled demo values ("not-a-secret"), not
+  credentials.
 
 ## Secrets scan
 
